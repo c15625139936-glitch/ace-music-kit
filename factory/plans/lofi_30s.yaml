@@ -1,0 +1,31 @@
+id: lofi_30s
+model: acestep-v15-turbo
+no_lm: true
+duration: 30
+steps: 8
+shift: 3.0
+base_seed: 1301
+candidates: 4
+caption:
+  genre: lo-fi hip hop
+  era: modern bedroom producer
+  instruments: dusty rhodes, soft brush drums, warm sub bass, vinyl crackle
+  mood: calm, intimate, slightly melancholic
+  mix: intimate close mix, rolled-off highs, audible tape hiss
+  avoid: harsh high end, bright digital sheen, clipping
+post:
+  transient: 0.35
+  rubato: 10
+  wet: 0.30
+  decorr: 0.40
+  texture: 0.35
+  sat: 0.30
+  eq_highshelf: 2
+qc:
+  crest: [9, 18]
+  ms_db: [-16, -6]
+  hi8k: [0.006, 0.022]
+  min_onset_cv: 0.10
+license:
+  owner: 待填（主体名称）
+  usage: commercial-single-project

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "p01_citypop_zh",
+    "caption": "citypop, warm female vocal, analog synth pad, 80s Japanese city pop, mellow bassline, soft reverb, nostalgic and dreamy",
+    "lyrics": "[verse]\n晚风吹过霓虹的街\n收音机里旧歌不停歇\n[chorus]\n把心事交给这夜色\n让月光替我慢慢说",
+    "language": "zh",
+    "seed": 1000,
+    "instrumental": false
+  },
+  {
+    "id": "p02_ambient_inst",
+    "caption": "ambient, instrumental, slow evolving pads, minimal percussion, wide stereo field, calm and spacious, cinematic",
+    "lyrics": "[Instrumental]",
+    "language": "unknown",
+    "seed": 2000,
+    "instrumental": true
+  },
+  {
+    "id": "p03_synthwave_en",
+    "caption": "synthwave, retro 80s, arpeggiated analog synth, driving drum machine, gated reverb, neon night drive atmosphere",
+    "lyrics": "[verse]\nHeadlights on the empty road\nStatic on the radio\n[chorus]\nWe ride the night away\nNeon ghosts won't let us stay",
+    "language": "en",
+    "seed": 3000,
+    "instrumental": false
+  },
+  {
+    "id": "p04_rap_zh",
+    "caption": "chinese rap, boom bap, vinyl texture, punchy kick, jazzy piano loop, street and reflective mood",
+    "lyrics": "[verse]\n我把脚步放慢 让城市自己讲\n楼下便利店的灯 亮得像月光\n[chorus]\n别急 别急 路还长\n把这段节奏 收进我胸膛",
+    "language": "zh",
+    "seed": 4000,
+    "instrumental": false
+  },
+  {
+    "id": "p05_folk_en_control",
+    "caption": "acoustic folk, fingerpicked guitar, warm male vocal, light room reverb, intimate and quiet, no drums",
+    "lyrics": "[verse]\nMorning light across the floor\nCoffee cooling by the door\n[chorus]\nStay a little longer now\nLet the quiet show us how",
+    "language": "en",
+    "seed": 5000,
+    "instrumental": false
+  },
+  {
+    "id": "p06_orchestral_scale",
+    "caption": "cinematic orchestral, strings and brass, timpani hits, building tension then release, epic and organic, film score",
+    "lyrics": "[Instrumental]",
+    "language": "unknown",
+    "seed": 6000,
+    "instrumental": true
+  }
+]

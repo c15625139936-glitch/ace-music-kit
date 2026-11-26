@@ -1,0 +1,37 @@
+id: citypop_30s
+model: acestep-v15-turbo
+no_lm: true
+duration: 30
+steps: 8
+shift: 3.0
+base_seed: 1201
+candidates: 4
+caption:
+  genre: citypop
+  era: 80s Japanese city pop
+  vocal: warm female vocal
+  instruments: analog synth pad, rhodes piano, slap bass, gated snare
+  mood: nostalgic, mellow, slightly melancholic
+  mix: wide stereo, subtle tape saturation
+  avoid: harsh high end, distorted, clipping
+post:
+  transient: 0.6
+  rubato: 12
+  wet: 0.35
+  decorr: 0.35
+  texture: 0.25
+  sat: 0.2
+  eq_highshelf: 6
+qc:
+  crest: [9, 18]
+  ms_db: [-16, -6]
+  hi8k: [0.012, 0.030]
+  min_onset_cv: 0.12
+license:
+  owner: 待填（主体名称）
+  usage: commercial-single-project
+  territory: worldwide
+  term: perpetual
+disclosure:
+  ai_generated: true
+  note: 本音频为生成式模型产出，发布须标注 AI 生成

@@ -1,0 +1,31 @@
+id: electronic_30s
+model: acestep-v15-turbo
+no_lm: true
+duration: 30
+steps: 8
+shift: 3.0
+base_seed: 1401
+candidates: 4
+caption:
+  genre: electronic dance, future garage
+  era: contemporary club
+  instruments: crisp drum machine, sidechained bass, glassy synth stabs
+  mood: driving, cool, energetic
+  mix: tight modern mix, punchy transients, wide stereo
+  avoid: muddy low end, harsh clipping, lo-fi smear
+post:
+  transient: 0.8
+  rubato: 6
+  wet: 0.22
+  decorr: 0.45
+  texture: 0.18
+  sat: 0.18
+  eq_highshelf: 8
+qc:
+  crest: [9, 16]
+  ms_db: [-14, -5]
+  hi8k: [0.014, 0.035]
+  min_onset_cv: 0.06
+license:
+  owner: 待填（主体名称）
+  usage: commercial-single-project

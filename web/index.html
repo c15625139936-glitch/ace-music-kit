@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三十秒 · 30s BGM 定制</title>
+<style>
+  :root{
+    --bg:#12100e; --panel:#1b1815; --line:#2e2a25; --cream:#f3ece4;
+    --muted:#a89c8e; --amber:#e8a04c; --amber-d:#c9822f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--cream);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7}
+  a{color:var(--amber)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{padding:22px 0;border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-weight:700;letter-spacing:.06em}
+  .brand span{color:var(--amber)}
+  .nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:18px}
+  .nav a:hover{color:var(--cream)}
+  .hero{padding:72px 0 48px}
+  .hero h1{font-size:clamp(30px,4.4vw,52px);line-height:1.25;margin:0 0 18px;font-weight:800;letter-spacing:-.01em}
+  .hero p{color:var(--muted);font-size:17px;max-width:620px;margin:0 0 28px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+  .btn{display:inline-block;background:var(--amber);color:#1a1408;font-weight:700;
+    padding:14px 26px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+  .btn:hover{background:var(--amber-d)}
+  .btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:24px;margin:0 0 8px;font-weight:700}
+  .sub{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card .desc{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .price{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .price small{font-size:13px;color:var(--muted);font-weight:400;letter-spacing:0}
+  .card h4{margin:16px 0 8px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.08em}
+  .card ul{margin:0;padding-left:18px;font-size:13px;color:#d8cec2}
+  .card ul li{margin:4px 0}
+  .sample{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted);font-size:13px}
+  form{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;background:#0e0c0a;border:1px solid var(--line);color:var(--cream);
+    border-radius:9px;padding:11px 12px;font-size:14px;font-family:inherit}
+  textarea{min-height:76px;resize:vertical}
+  .full{grid-column:1/-1}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .out{grid-column:1/-1;background:#0e0c0a;border:1px solid var(--line);border-radius:10px;
+    padding:14px;font-size:13px;white-space:pre-wrap;color:#d8cec2;display:none}
+  .note{color:var(--muted);font-size:12.5px;margin-top:10px}
+  footer{padding:40px 0 64px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  .kbd{background:#0e0c0a;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;color:var(--amber)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 18px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{background:#0e0c0a;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px}
+  .warn{border-left:3px solid var(--amber);background:#1e1913;padding:12px 16px;border-radius:0 8px 8px 0;
+    font-size:13.5px;margin:14px 0}
+  .view{display:none}
+  .view.on{display:block}
+  @media(max-width:700px){form{grid-template-columns:1fr}.hero{padding:48px 0 32px}}
+</style>
+</head>
+<body>
+
+<!-- ===== 视图：对外落地页 ===== -->
+<div id="view-home" class="view on">
+  <header><div class="wrap nav">
+    <div class="brand">三十秒 <span>/ THIRTY</span></div>
+    <nav>
+      <a href="#pricing">价格</a>
+      <a href="#order">下单</a>
+      <a href="#faq">说明</a>
+      <a href="#plan">上线清单</a>
+    </nav>
+  </div></header>
+
+  <div class="wrap hero">
+    <h1>为你的视频，配一段<br>30 秒的 BGM</h1>
+    <p>不是"输一句话点生成"那种。你描述画面与情绪，我们出 4 个候选、挑一条、过一遍质检，48 小时内交付可用成片，附授权书。</p>
+    <div class="chips">
+      <span class="chip">48 小时交付</span>
+      <span class="chip">含质检报告</span>
+      <span class="chip">商用授权书</span>
+      <span class="chip">AI 生成标识齐全</span>
+    </div>
+    <a class="btn" href="#order">提交需求</a>
+    <a class="btn ghost" href="#pricing" style="margin-left:10px">看价格</a>
+  </div>
+
+  <section id="samples"><div class="wrap">
+    <h2>先听三条样例</h2>
+    <p class="sub">同一套流程产出，不同风格签名。音频需自行放入（见页面底部说明）。</p>
+    <div class="grid">
+      <div class="sample"><strong>City Pop · 80s</strong><br>复古合成器 + 女声质感，适合怀旧向 vlog、探店</div>
+      <div class="sample"><strong>Lo-fi · Chill</strong><br>低保真 + 轻鼓，适合口播垫底、学习陪伴</div>
+      <div class="sample"><strong>Cinematic · Ambient</strong><br>无鼓、氛围铺底，适合片头、转场、产品特写</div>
+    </div>
+  </div></section>
+
+  <section id="pricing"><div class="wrap">
+    <h2>价格</h2>
+    <p class="sub">按用途授权，不按"AI 便宜"定价。</p>
+    <div class="grid">
+      <div class="card">
+        <h3>单条 · 个人使用</h3>
+        <p class="desc">1 条 30 秒，限非商业平台发布</p>
+        <div class="price">¥49<small> / 条</small></div>
+        <h4>包含</h4>
+        <ul><li>4 个候选 → 交付 1 条成片</li><li>wav + mp3 双格式</li><li>质检报告</li><li>48h 内交付</li></ul>
+      </div>
+      <div class="card">
+        <h3>十条包 · 商用单项目</h3>
+        <p class="desc">10 条，同一品牌/项目内使用</p>
+        <div class="price">¥399<small> / 包</small></div>
+        <h4>包含</h4>
+        <ul><li>统一风格签名，系列感一致</li><li>带授权书（全球、永久、单项目）</li><li>免费改 1 次风格方向</li></ul>
+      </div>
+      <div class="card">
+        <h3>买断 · 全媒体</h3>
+        <p class="desc">1 条，媒介与转授不受限</p>
+        <div class="price">¥299<small> / 条</small></div>
+        <h4>包含</h4>
+        <ul><li>可转授给客户</li><li>可用于投放、TV、户外</li><li>附源工程参数表</li></ul>
+      </div>
+    </div>
+    <p class="note">价格随旺季与加急调整；加急（12h）加收 50%。</p>
+  </div></section>
+
+  <section id="order"><div class="wrap">
+    <h2>提交需求</h2>
+    <p class="sub">填完点"生成订单"，复制发给我们就行。收到需求后我会先回一条确认与报价。</p>
+    <form id="f">
+      <div><label>用途</label>
+        <select name="use"><option>短视频（抖音/视频号）</option><option>播客 / 有声书</option><option>品牌广告</option><option>游戏场景 BGM</option><option>其他</option></select>
+      </div>
+      <div><label>风格方向</label>
+        <select name="style"><option>City Pop 复古</option><option>Lo-fi 低保真</option><option>Cinematic 氛围</option><option>电子 / 未来感</option><option>不确定，帮我定</option></select>
+      </div>
+      <div><label>情绪关键词</label><input name="mood" placeholder="如：怀旧、松弛、略带不舍"></div>
+      <div><label>画面或参考（选填）</label><input name="ref" placeholder="贴链接，或写一句场景"></div>
+      <div><label>授权档位</label>
+        <select name="lic"><option>单条 · 个人使用 ¥49</option><option>十条包 · 商用单项目 ¥399</option><option>买断 · 全媒体 ¥299</option></select>
+      </div>
+      <div><label>联系方式（邮箱或微信）</label><input name="contact" required placeholder="you@example.com"></div>
+      <div class="full"><label>补充要求（选填）</label><textarea name="note" placeholder="避开什么、必须有什么、参考哪首歌的感觉（不要写具体艺人名）"></textarea></div>
+      <div class="full row">
+        <button class="btn" type="submit">生成订单</button>
+        <button class="btn ghost" type="button" id="copyBtn" style="display:none">复制订单</button>
+        <a class="btn ghost" id="mailBtn" href="#" style="display:none">发邮件给我们</a>
+      </div>
+      <div class="out" id="out"></div>
+    </form>
+    <p class="note">本页不接后端：订单靠复制/邮件发送。接真实支付与自动投递，见 <a href="#plan">上线清单</a>。</p>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <h2>几个要知道的事</h2>
+    <div class="grid">
+      <div class="card"><h3>音频是 AI 生成的</h3>
+        <p class="desc">每条都会带 AI 生成标识与元数据。平台要求标注时，请保留文件内的标识信息。</p></div>
+      <div class="card"><h3>不做"模仿某位歌手"</h3>
+        <p class="desc">可以描述年代、编制、氛围；不承诺与特定艺人或作品相似。</p></div>
+      <div class="card"><h3>交付与修改</h3>
+        <p class="desc">48 小时内首版；风格方向不符可免费改一次，具体旋律不承诺重做。</p></div>
+    </div>
+  </div></section>
+
+  <footer><div class="wrap">
+    三十秒 / THIRTY · 30s BGM 定制 · 联系：hello@example.com（示例，请替换）<br>
+    AI 生成内容标识：本服务产出的音频均含显式与隐式标识。<a href="#plan">上线清单 →</a>
+  </div></footer>
+</div>
+
+<!-- ===== 视图：内部上线清单 ===== -->
+<div id="view-plan" class="view">
+  <header><div class="wrap nav">
+    <div class="brand">上线清单 <span>/ OPS</span></div>
+    <nav><a href="#home">← 返回落地页</a></nav>
+  </div></header>
+  <div class="wrap" style="padding-top:40px">
+
+    <div class="warn"><strong>先纠正一个前提。</strong>你目前自己训的那个微型模型（9 首语料、v5/v6a）停在"糊 + 嘶"，且 LoKr 已证伪——它不能作为商品。能卖的是 ACE-Step 1.5 + 你的 factory 管线（签名 + 质检 + 交付）。别把"我训的模型"当卖点，把"确定性交付"当卖点。</div>
+
+    <h2>阶段 0 · 今晚，2 小时</h2>
+    <table>
+      <tr><th>动作</th><th>产出</th></tr>
+      <tr><td>定 3 个风格 SKU 与 3 个价格档</td><td>本页价格区就是模板，改数字即可</td></tr>
+      <tr><td>写死交付物四件套</td><td>audio.wav(48k) + audio.mp3 + qc_report + 授权书</td></tr>
+      <tr><td>准备 1 条免费试听</td><td>降采样到 96kbps 加一段语音标注，防白嫖</td></tr>
+    </table>
+
+    <h2>阶段 1 · 1–3 天，先收钱再谈技术</h2>
+    <p class="sub">这一步叫 concierge MVP：没有后端，人工跑单。目的只有一个——验证有人愿意付钱。</p>
+    <table>
+      <tr><th>环节</th><th>具体做法</th></tr>
+      <tr><td>托管</td><td>把本页拖到 Cloudflare Pages / Vercel，免费、免备案（境外）。国内访问慢就先忍着。</td></tr>
+      <tr><td>收款</td><td>境外：Stripe Payment Link（5 分钟生成）；境内：支付宝当面付 / 微信商户（需个体户或公司资质）。</td></tr>
+      <tr><td>接单</td><td>表单 → 你的邮箱 + 一张飞书表格；每单手工登记。</td></tr>
+      <tr><td>跑单</td><td><code>factory.py --reuse</code> 复用已生成候选，单条 5 分钟出片；新风格才跑完整生成。</td></tr>
+      <tr><td>SLA</td><td>承诺 48h；先收 30% 定金，尾款交片时付。</td></tr>
+    </table>
+    <div class="warn">这一阶段最大的风险不是技术，是没人下单。所以别先写后端——两周内没有 3 个付费客户，就不要进阶段 2。</div>
+
+    <h2>阶段 2 · 2–4 周，半自动</h2>
+    <table>
+      <tr><th>层</th><th>做法</th><th>要点</th></tr>
+      <tr><td>算力</td><td>一台云 GPU（4090 24G，¥2–4/小时）常驻或按需</td><td>你的 Mac 只做开发与批量，<strong>不要当公网服务器</strong>：253s/条，两个人同时点就排 8 分钟</td></tr>
+      <tr><td>服务</td><td>FastAPI + sqlite/Redis 队列 + 一个 worker</td><td>同一模型<strong>只能单并发</strong>；接口只暴露"下单"，不暴露裸生成 API，否则账单被刷</td></tr>
+      <tr><td>前端</td><td>下单 → 排队号 + 预计完成时间 → 邮件通知下载</td><td>别做"实时进度条"，做"队列位置"更诚实</td></tr>
+      <tr><td>存储</td><td>对象存储 + 7 天过期的签名链接</td><td>交付后不留长期公网地址</td></tr>
+      <tr><td>风控</td><td>每账号 3 条/天、验证码、异常退款</td><td>生成类服务最容易被批量白嫖</td></tr>
+    </table>
+    <p class="sub">成本算式（用它算你的价格底线）：</p>
+    <table>
+      <tr><th>项</th><th>算法</th><th>量级</th></tr>
+      <tr><td>GPU</td><td>租金/小时 ÷ 每小时产量（你实测 253.6s/条 ≈ 14 条/小时）</td><td>¥0.15–0.3 / 条</td></tr>
+      <tr><td>带宽 + 打包 + 支付手续费</td><td>≈ 0.6% 流水 + 几毛钱</td><td>≈ ¥0.5 / 条</td></tr>
+      <tr><td>结论</td><td>¥49 卖一条，毛利 &gt; 95%</td><td>所以按"替代成本"定价，不按电费</td></tr>
+    </table>
+
+    <h2>阶段 3 · 合规，别跳过</h2>
+    <table>
+      <tr><th>事项</th><th>说明</th></tr>
+      <tr><td>ICP 备案</td><td>服务器放境内就必须做；放境外可先不做，但访问速度差、投放受限。</td></tr>
+      <tr><td>深度合成服务算法备案</td><td>面向公众<strong>提供生成能力</strong>时通常需要；只做人工交付的 concierge 阶段边界不同，建议咨询当地主管部门。</td></tr>
+      <tr><td>AI 生成内容标识</td><td>显式标识（文件内提示音/水印文字）+ 隐式标识（元数据）。你的 <code>manifest.json</code> 已有 ai_disclosure，需补显式。</td></tr>
+      <tr><td>参考音频</td><td>MVP 阶段<strong>不允许用户上传</strong>，只有风格描述。上传=侵权风险源头。</td></tr>
+      <tr><td>合同</td><td>授权范围 / 标识义务归属 / 不承诺特定艺人相似 / 上游 LICENSE 与模型卡作附件，不口头承诺 IP 赔偿。</td></tr>
+      <tr><td>售后</td><td>退款政策、投诉通道、发票（个体户可代开）。</td></tr>
+    </table>
+
+    <h2>阶段 4 · 增长</h2>
+    <table>
+      <tr><th>动作</th><th>为什么有效</th></tr>
+      <tr><td>抖音/小红书发"同一句话 4 个候选盲听"对比视频</td><td>把你的候选机制变成内容本身，比广告便宜</td></tr>
+      <tr><td>免费试听 1 条（降采样+水印）</td><td>音频类产品必须让人先听到</td></tr>
+      <tr><td>复购设计成"十条包"</td><td>短视频团队本来就要持续换 BGM，单条复购不如包</td></tr>
+      <tr><td>把质检报告当营销物料</td><td>同行都说"AI 一键生成"，你能给出测量值，这是差异化</td></tr>
+    </table>
+
+    <h2>四个会踩的坑</h2>
+    <table>
+      <tr><th>坑</th><th>后果</th><th>对策</th></tr>
+      <tr><td>拿 Mac 当线上服务器</td><td>并发一来就排队，客户流失</td><td>Mac 只做开发，线上用云 GPU</td></tr>
+      <tr><td>公开裸生成 API</td><td>被脚本刷爆，GPU 账单失控</td><td>只暴露下单接口 + 配额</td></tr>
+      <tr><td>"AI 一键生成"当卖点</td><td>客户不信任、比价、付得少</td><td>卖"48h 交付 + 质检 + 授权"</td></tr>
+      <tr><td>备案没下来就投放</td><td>广告下线、账号受限</td><td>先跑境外站 + 私域接单</td></tr>
+    </table>
+
+    <footer style="margin-top:40px">本清单随项目推进更新 · 数字都是可替换的起点，不是结论。</footer>
+  </div>
+</div>
+
+<script>
+// ===== hash 路由 =====
+function route(){
+  var h = (location.hash || '#home').replace('#','');
+  var isPlan = h === 'plan';
+  document.getElementById('view-plan').classList.toggle('on', isPlan);
+  document.getElementById('view-home').classList.toggle('on', !isPlan);
+  // 落地页内的锚点（pricing/order/faq）仍留在 home 视图
+  if(!isPlan && ['pricing','order','faq','samples'].indexOf(h) >= 0){
+    var el = document.getElementById(h);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  }
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('load', route);
+
+// ===== 订单生成（纯前端，不提交）=====
+var f = document.getElementById('f');
+var out = document.getElementById('out');
+var copyBtn = document.getElementById('copyBtn');
+var mailBtn = document.getElementById('mailBtn');
+var lastText = '';
+
+f.addEventListener('submit', function(e){
+  e.preventDefault();
+  var d = new FormData(f);
+  var items = [
+    '【30s BGM 订单】',
+    '用途：' + (d.get('use')||''),
+    '风格：' + (d.get('style')||''),
+    '情绪：' + (d.get('mood')||'（未填）'),
+    '参考：' + (d.get('ref')||'（未填）'),
+    '授权：' + (d.get('lic')||''),
+    '联系：' + (d.get('contact')||''),
+    '补充：' + (d.get('note')||'（未填）'),
+    '时长：30s · 交付：48h'
+  ];
+  lastText = items.join('\n');
+  out.style.display = 'block';
+  out.textContent = lastText;
+  copyBtn.style.display = 'inline-block';
+  mailBtn.style.display = 'inline-block';
+  mailBtn.href = 'mailto:hello@example.com?subject=' +
+    encodeURIComponent('30s BGM 订单 · ' + (d.get('style')||'')) +
+    '&body=' + encodeURIComponent(lastText);
+});
+
+copyBtn.addEventListener('click', function(){
+  if(!lastText) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastText).then(function(){
+      copyBtn.textContent = '已复制';
+      setTimeout(function(){copyBtn.textContent='复制订单';}, 1500);
+    });
+  } else {
+    var t = document.createElement('textarea');
+    t.value = lastText; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); document.body.removeChild(t);
+    copyBtn.textContent = '已复制';
+    setTimeout(function(){copyBtn.textContent='复制订单';}, 1500);
+  }
+});
+</script>
+</body>
+</html>

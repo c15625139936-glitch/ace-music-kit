@@ -1,0 +1,31 @@
+id: cinematic_30s
+model: acestep-v15-turbo
+no_lm: true
+duration: 30
+steps: 8
+shift: 3.0
+base_seed: 1351
+candidates: 4
+caption:
+  genre: cinematic ambient score
+  era: modern film trailer underscore
+  instruments: sustained strings, low piano, airy pad, distant timpani
+  mood: expansive, solemn, hopeful ending
+  mix: wide and deep, long reverb tail, no drum groove
+  avoid: busy rhythm, harsh distortion, thin high end
+post:
+  transient: 0.15
+  rubato: 18
+  wet: 0.45
+  decorr: 0.30
+  texture: 0.15
+  sat: 0.15
+  eq_highshelf: 4
+qc:
+  crest: [12, 22]
+  ms_db: [-18, -5]
+  hi8k: [0.010, 0.028]
+  min_onset_cv: 0.08
+license:
+  owner: 待填（主体名称）
+  usage: commercial-single-project
